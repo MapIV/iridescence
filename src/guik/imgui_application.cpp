@@ -1,7 +1,10 @@
 #include <guik/imgui_application.hpp>
 
+#include <filesystem>
 #include <iostream>
+#include <string>
 #include <unordered_map>
+#include <vector>
 
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
@@ -17,6 +20,36 @@
 namespace guik {
 
 using namespace glk::console;
+
+namespace {
+
+// ImGui のデフォルトフォントには CJK グリフが無いため、日本語を含む文字列は空白のまま
+// 描画されない。システムに日本語フォントがあればデフォルトフォントへマージし、
+// 無ければ警告のみ出して続行する（Latin 文字だけの表示になる）。
+void merge_japanese_font() {
+  static const std::vector<std::string> candidates = {
+    "/usr/share/fonts/opentype/ipafont-gothic/ipag.ttf",
+    "/usr/share/fonts/truetype/fonts-japanese-gothic.ttf",
+    "C:\\Windows\\Fonts\\meiryo.ttc",
+    "C:\\Windows\\Fonts\\YuGothM.ttc",
+  };
+
+  for (const auto& path : candidates) {
+    if (!std::filesystem::exists(path)) {
+      continue;
+    }
+
+    ImGuiIO& io = ImGui::GetIO();
+    ImFontConfig config;
+    config.MergeMode = true;
+    io.Fonts->AddFontFromFileTTF(path.c_str(), 18.0f, &config, io.Fonts->GetGlyphRangesJapanese());
+    return;
+  }
+
+  std::cerr << bold_yellow << "warning: no Japanese font found, Japanese text will not be displayed" << reset << std::endl;
+}
+
+}  // namespace
 
 Application::Application() : window(nullptr) {}
 
@@ -76,6 +109,9 @@ bool Application::init(const Eigen::Vector2i& size, const char* glsl_version, bo
   ImPlot::CreateContext();
 
   ImGui::StyleColorsDark();
+
+  ImGui::GetIO().Fonts->AddFontDefault();
+  merge_japanese_font();
 
   ImGui_ImplGlfw_InitForOpenGL(window, true);
   ImGui_ImplOpenGL3_Init(glsl_version);
