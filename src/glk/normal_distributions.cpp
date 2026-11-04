@@ -146,8 +146,8 @@ void NormalDistributions::draw(glk::GLSLShader& shader) const {
   glBindVertexArray(0);
 }
 
-template <typename T, int D>
-NormalDistributions_old::NormalDistributions_old(const Eigen::Matrix<T, D, 1>* means, const Eigen::Matrix<T, D, D>* covs, int num_points, float scale) {
+template <typename T, int D, int O1, int R1, int C1, int O2, int R2, int C2>
+NormalDistributions_old::NormalDistributions_old(const Eigen::Matrix<T, D, 1, O1, R1, C1>* means, const Eigen::Matrix<T, D, D, O2, R2, C2>* covs, int num_points, float scale) {
   glk::Icosahedron icosahedron;
   icosahedron.subdivide();
   icosahedron.subdivide();

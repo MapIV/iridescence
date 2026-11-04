@@ -50,20 +50,22 @@ public:
   void update_points(const std::string& name, const std::vector<Eigen::Matrix<Scalar, Dim, 1>, Allocator>& points, const ShaderSetting& shader_setting);
 
   // NormalDistributions
-  template <typename Scalar, int Dim>
+  // MSVC 2019 (14.29) cannot deduce Scalar/Dim from Eigen::Matrix<Scalar, Dim, 1>* and Eigen::Matrix<Scalar, Dim, Dim>*
+  // together, so every Eigen::Matrix template parameter is spelled out.
+  template <typename Scalar, int Dim, int O1, int R1, int C1, int O2, int R2, int C2>
   void update_normal_dists(
     const std::string& name,
-    const Eigen::Matrix<Scalar, Dim, 1>* points,
-    const Eigen::Matrix<Scalar, Dim, Dim>* covs,
+    const Eigen::Matrix<Scalar, Dim, 1, O1, R1, C1>* points,
+    const Eigen::Matrix<Scalar, Dim, Dim, O2, R2, C2>* covs,
     int num_points,
     float scale,
     const ShaderSetting& shader_setting);
 
-  template <typename Scalar, int Dim, typename Alloc1, typename Alloc2>
+  template <typename Scalar, int Dim, int O1, int R1, int C1, int O2, int R2, int C2, typename Alloc1, typename Alloc2>
   void update_normal_dists(
     const std::string& name,
-    const std::vector<Eigen::Matrix<Scalar, Dim, 1>, Alloc1> points,
-    const std::vector<Eigen::Matrix<Scalar, Dim, Dim>, Alloc2> covs,
+    const std::vector<Eigen::Matrix<Scalar, Dim, 1, O1, R1, C1>, Alloc1> points,
+    const std::vector<Eigen::Matrix<Scalar, Dim, Dim, O2, R2, C2>, Alloc2> covs,
     float scale,
     const ShaderSetting& shader_setting);
 
@@ -165,11 +167,11 @@ void AsyncLightViewerContext::update_points(const std::string& name, const std::
 }
 
 // NormalDistributions
-template <typename Scalar, int Dim, typename Alloc1, typename Alloc2>
+template <typename Scalar, int Dim, int O1, int R1, int C1, int O2, int R2, int C2, typename Alloc1, typename Alloc2>
 void AsyncLightViewerContext::update_normal_dists(
   const std::string& name,
-  const std::vector<Eigen::Matrix<Scalar, Dim, 1>, Alloc1> points,
-  const std::vector<Eigen::Matrix<Scalar, Dim, Dim>, Alloc2> covs,
+  const std::vector<Eigen::Matrix<Scalar, Dim, 1, O1, R1, C1>, Alloc1> points,
+  const std::vector<Eigen::Matrix<Scalar, Dim, Dim, O2, R2, C2>, Alloc2> covs,
   float scale,
   const ShaderSetting& shader_setting) {
   update_normal_dists(name, points.data(), covs.data(), points.size(), scale, shader_setting);

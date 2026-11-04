@@ -35,9 +35,21 @@ convert_vector(const std::vector<Eigen::Matrix<Src_Scalar, Src_Dim, 1>, Allocato
   return converted;
 }
 
-template <typename Dst_Scalar, int Dst_Rows, int Dst_Cols, typename Src_Scalar, int Src_Rows, int Src_Cols, template <class> class Allocator = std::allocator>
+// Src_Options/Src_MaxRows/Src_MaxCols are spelled out for MSVC 2019 (14.29), which otherwise fails to
+// deduce Src_Rows/Src_Cols in some contexts.
+template <
+  typename Dst_Scalar,
+  int Dst_Rows,
+  int Dst_Cols,
+  typename Src_Scalar,
+  int Src_Rows,
+  int Src_Cols,
+  int Src_Options,
+  int Src_MaxRows,
+  int Src_MaxCols,
+  template <class> class Allocator = std::allocator>
 std::vector<Eigen::Matrix<Dst_Scalar, Dst_Rows, Dst_Cols>, Allocator<Eigen::Matrix<Dst_Scalar, Dst_Rows, Dst_Cols>>> convert_to_vector(
-  const Eigen::Matrix<Src_Scalar, Src_Rows, Src_Cols>* points,
+  const Eigen::Matrix<Src_Scalar, Src_Rows, Src_Cols, Src_Options, Src_MaxRows, Src_MaxCols>* points,
   int num_points) {
   if (points == nullptr) {
     return std::vector<Eigen::Matrix<Dst_Scalar, Dst_Rows, Dst_Cols>, Allocator<Eigen::Matrix<Dst_Scalar, Dst_Rows, Dst_Cols>>>(num_points);

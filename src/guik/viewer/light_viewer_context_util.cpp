@@ -15,11 +15,11 @@ LightViewerContext::update_points(const std::string& name, const float* data, in
   return cloud_buffer;
 }
 
-template <typename Scalar, int Dim>
+template <typename Scalar, int Dim, int O1, int R1, int C1, int O2, int R2, int C2>
 void LightViewerContext::update_normal_dists(
   const std::string& name,
-  const Eigen::Matrix<Scalar, Dim, 1>* points,
-  const Eigen::Matrix<Scalar, Dim, Dim>* covs,
+  const Eigen::Matrix<Scalar, Dim, 1, O1, R1, C1>* points,
+  const Eigen::Matrix<Scalar, Dim, Dim, O2, R2, C2>* covs,
   int num_points,
   float scale,
   const ShaderSetting& shader_setting) {

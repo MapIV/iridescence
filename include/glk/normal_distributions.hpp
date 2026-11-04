@@ -20,13 +20,15 @@ class NormalDistributions : public glk::Drawable {
 public:
   NormalDistributions(const float* means, const float* covs, int num_points, float scale = 1.0f);
 
-  template <typename T, int D>
-  NormalDistributions(const Eigen::Matrix<T, D, 1>* means, const Eigen::Matrix<T, D, D>* covs, int num_points, float scale = 1.0f);
+  // MSVC 2019 (14.29) cannot deduce T/D from Eigen::Matrix<T, D, 1>* and Eigen::Matrix<T, D, D>*
+  // together, so every Eigen::Matrix template parameter is spelled out.
+  template <typename T, int D, int O1, int R1, int C1, int O2, int R2, int C2>
+  NormalDistributions(const Eigen::Matrix<T, D, 1, O1, R1, C1>* means, const Eigen::Matrix<T, D, D, O2, R2, C2>* covs, int num_points, float scale = 1.0f);
 
-  template <typename T, int D, template <class> class Allocator>
+  template <typename T, int D, int O1, int R1, int C1, int O2, int R2, int C2, template <class> class Allocator>
   NormalDistributions(
-    const std::vector<Eigen::Matrix<T, D, 1>, Allocator<Eigen::Matrix<T, D, 1>>>& means,
-    const std::vector<Eigen::Matrix<T, D, D>, Allocator<Eigen::Matrix<T, D, D>>>& covs,
+    const std::vector<Eigen::Matrix<T, D, 1, O1, R1, C1>, Allocator<Eigen::Matrix<T, D, 1, O1, R1, C1>>>& means,
+    const std::vector<Eigen::Matrix<T, D, D, O2, R2, C2>, Allocator<Eigen::Matrix<T, D, D, O2, R2, C2>>>& covs,
     float scale = 1.0f)
   : NormalDistributions(means.data(), covs.data(), means.size(), scale) {}
 
@@ -47,13 +49,15 @@ private:
 
 class NormalDistributions_old : public glk::Drawable {
 public:
-  template <typename T, int D>
-  NormalDistributions_old(const Eigen::Matrix<T, D, 1>* means, const Eigen::Matrix<T, D, D>* covs, int num_points, float scale = 1.0f);
+  // MSVC 2019 (14.29) cannot deduce T/D from Eigen::Matrix<T, D, 1>* and Eigen::Matrix<T, D, D>*
+  // together, so every Eigen::Matrix template parameter is spelled out.
+  template <typename T, int D, int O1, int R1, int C1, int O2, int R2, int C2>
+  NormalDistributions_old(const Eigen::Matrix<T, D, 1, O1, R1, C1>* means, const Eigen::Matrix<T, D, D, O2, R2, C2>* covs, int num_points, float scale = 1.0f);
 
-  template <typename T, int D, template <class> class Allocator>
+  template <typename T, int D, int O1, int R1, int C1, int O2, int R2, int C2, template <class> class Allocator>
   NormalDistributions_old(
-    const std::vector<Eigen::Matrix<T, D, 1>, Allocator<Eigen::Matrix<T, D, 1>>>& means,
-    const std::vector<Eigen::Matrix<T, D, D>, Allocator<Eigen::Matrix<T, D, D>>>& covs,
+    const std::vector<Eigen::Matrix<T, D, 1, O1, R1, C1>, Allocator<Eigen::Matrix<T, D, 1, O1, R1, C1>>>& means,
+    const std::vector<Eigen::Matrix<T, D, D, O2, R2, C2>, Allocator<Eigen::Matrix<T, D, D, O2, R2, C2>>>& covs,
     float scale = 1.0f)
   : NormalDistributions_old(means.data(), covs.data(), means.size(), scale) {}
 
