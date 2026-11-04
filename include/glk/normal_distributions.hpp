@@ -5,6 +5,7 @@
 #include <Eigen/Core>
 
 #include <glk/drawable.hpp>
+#include <glk/api_export.hpp>
 #include <glk/type_conversion.hpp>
 
 namespace glk {
@@ -16,7 +17,9 @@ class Mesh;
  *        This class efficiently perform ellipsoids mesh generation using GLSL
  *        compute shader and is much faster than the old implementation.
  */
-class NormalDistributions : public glk::Drawable {
+// GLK_API: this class has constructors in the header. Without dllimport, MSVC consumers would take
+// the vftable from the import library (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS exports it as code).
+class GLK_API NormalDistributions : public glk::Drawable {
 public:
   NormalDistributions(const float* means, const float* covs, int num_points, float scale = 1.0f);
 
@@ -47,7 +50,7 @@ private:
   GLuint ebo;
 };
 
-class NormalDistributions_old : public glk::Drawable {
+class GLK_API NormalDistributions_old : public glk::Drawable {
 public:
   // MSVC 2019 (14.29) cannot deduce T/D from Eigen::Matrix<T, D, 1>* and Eigen::Matrix<T, D, D>*
   // together, so every Eigen::Matrix template parameter is spelled out.

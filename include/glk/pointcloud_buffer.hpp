@@ -19,7 +19,9 @@ struct AuxBufferData {
   GLuint buffer;
 };
 
-class PointCloudBuffer : public glk::Drawable {
+// GLK_API: this class has constructors in the header. Without dllimport, MSVC consumers would take
+// the vftable from the import library (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS exports it as code).
+class GLK_API PointCloudBuffer : public glk::Drawable {
 public:
   using Ptr = std::shared_ptr<PointCloudBuffer>;
 

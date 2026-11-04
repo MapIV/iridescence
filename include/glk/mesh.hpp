@@ -7,13 +7,16 @@
 
 #include <GL/gl3w.h>
 #include <glk/drawable.hpp>
+#include <glk/api_export.hpp>
 #include <glk/glsl_shader.hpp>
 
 namespace glk {
 
 class Texture;
 
-class Mesh : public Drawable {
+// GLK_API: this class has constructors in the header. Without dllimport, MSVC consumers would take
+// the vftable from the import library (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS exports it as code).
+class GLK_API Mesh : public Drawable {
 public:
   Mesh(const void* vertices, int vertex_stride, const void* normals, int normal_stride, int num_vertices, const void* indices, int num_indices, bool wireframe = false);
   Mesh(const void* vertices, int vertex_stride, const void* normals, int normal_stride, const void* colors, int color_stride, int num_vertices, const void* indices, int num_indices, bool wireframe = false);

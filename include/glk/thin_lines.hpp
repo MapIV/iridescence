@@ -7,6 +7,7 @@
 #include <Eigen/Core>
 
 #include <glk/drawable.hpp>
+#include <glk/api_export.hpp>
 #include <glk/glsl_shader.hpp>
 #include <glk/type_conversion.hpp>
 
@@ -16,7 +17,9 @@ namespace glk {
  * @brief A class to draw a set of GL_LINES
  *
  */
-class ThinLines : public Drawable {
+// GLK_API: this class has constructors in the header. Without dllimport, MSVC consumers would take
+// the vftable from the import library (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS exports it as code).
+class GLK_API ThinLines : public Drawable {
 public:
   // MSVC 2019 (14.29) cannot deduce two Eigen::Matrix<T, D, 1> arguments at once when the remaining
   // Eigen::Matrix template parameters are left to their defaults, so they are spelled out (O/R/C).

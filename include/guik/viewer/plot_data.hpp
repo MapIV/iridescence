@@ -5,6 +5,7 @@
 #include <vector>
 #include <string>
 #include <Eigen/Core>
+#include <glk/api_export.hpp>
 
 namespace guik {
 
@@ -22,7 +23,9 @@ public:
   std::string label;
 };
 
-struct LinePlotData : public PlotData {
+// GLK_API: this class has constructors in the header. Without dllimport, MSVC consumers would take
+// the vftable from the import library (CMAKE_WINDOWS_EXPORT_ALL_SYMBOLS exports it as code).
+struct GLK_API LinePlotData : public PlotData {
 public:
   LinePlotData(const std::string& label) : PlotData(label), line_flags(0) {}
   ~LinePlotData() {}
@@ -35,7 +38,7 @@ public:
   std::vector<double> ys;
 };
 
-struct ScatterPlotData : public PlotData {
+struct GLK_API ScatterPlotData : public PlotData {
 public:
   ScatterPlotData(const std::string& label) : PlotData(label), scatter_flags(0) {}
   ~ScatterPlotData() {}
@@ -48,7 +51,7 @@ public:
   std::vector<double> ys;
 };
 
-struct StairsPlotData : public PlotData {
+struct GLK_API StairsPlotData : public PlotData {
 public:
   StairsPlotData(const std::string& label) : PlotData(label), stairs_flags(0) {}
   ~StairsPlotData() {}
@@ -61,7 +64,7 @@ public:
   std::vector<double> ys;
 };
 
-struct HistogramPlotData : public PlotData {
+struct GLK_API HistogramPlotData : public PlotData {
 public:
   HistogramPlotData(const std::string& label)
   : PlotData(label),
@@ -95,7 +98,7 @@ public:
   virtual void apply() const = 0;
 };
 
-struct LinePlotStyle : public PlotStyle {
+struct GLK_API LinePlotStyle : public PlotStyle {
 public:
   LinePlotStyle() : col(0, 0, 0, -1), weight(-1) {}
 
@@ -106,7 +109,7 @@ public:
   float weight;
 };
 
-struct ScatterPlotStyle : public PlotStyle {
+struct GLK_API ScatterPlotStyle : public PlotStyle {
 public:
   ScatterPlotStyle() : marker(0), size(-1), fill(0, 0, 0, -1), weight(-1), outline(0, 0, 0, -1) {}
 
