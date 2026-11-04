@@ -218,6 +218,10 @@ target_compile_definitions(iridescence PRIVATE
   GL3W_EXPORTS
   GLK_EXPORTS
 )
+if(MSVC)
+  # Public headers use M_PI.
+  target_compile_definitions(iridescence INTERFACE _USE_MATH_DEFINES)
+endif()
 
 if(BUILD_PYTHON_BINDINGS)
   add_subdirectory(thirdparty/pybind11)
@@ -287,6 +291,8 @@ endif()
 
 install(DIRECTORY include/ DESTINATION ${INCLUDE_INSTALL_DIR})
 install(DIRECTORY thirdparty/gl3w/GL/ DESTINATION ${INCLUDE_INSTALL_DIR}/GL)
+# glcorearb.h includes <KHR/khrplatform.h>, which Windows does not provide.
+install(DIRECTORY thirdparty/gl3w/KHR/ DESTINATION ${INCLUDE_INSTALL_DIR}/KHR)
 install(FILES thirdparty/imgui/imgui.h thirdparty/imgui/imconfig.h thirdparty/imgui/imgui_internal.h thirdparty/imgui/imstb_textedit.h DESTINATION  ${INCLUDE_INSTALL_DIR})
 install(FILES thirdparty/implot/implot.h thirdparty/implot/implot_internal.h DESTINATION  ${INCLUDE_INSTALL_DIR})
 install(FILES thirdparty/portable-file-dialogs/portable-file-dialogs.h DESTINATION  ${INCLUDE_INSTALL_DIR})
